@@ -56,7 +56,7 @@ Money output is checked against PHP `number_format` for grouping, sign, padding 
 
 ## Compatibility
 
-- Laravel for Rust `0.4`.
+- Laravel for Rust `0.5`.
 - Rust 2024 edition, MSRV `1.99`.
 - Timezones come from Jiff, through `laravel::time`. Store UTC, display `Asia/Tehran`; Jalali conversion runs on the local civil date.
 - Calendar conversion and Persian month and weekday names come from [`jalali-calendar`](https://crates.io/crates/jalali-calendar) (Apache-2.0), with its `timezone` feature off so `chrono` and `chrono-tz` never enter the dependency graph.

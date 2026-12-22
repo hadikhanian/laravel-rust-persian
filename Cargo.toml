@@ -1,6 +1,6 @@
 [package]
 name = "laravel-rust-persian"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 rust-version = "1.99"
 license = "MIT OR Apache-2.0"
@@ -20,4 +20,4 @@ categories = ["localization", "date-and-time"]
 # a second time engine beside Jiff.
 jalali-calendar = { version = "0.1", default-features = false }
 # Jiff types through Laravel's re-export; no default features in a library.
-laravel-rust = { version = "0.4", default-features = false }
+laravel-rust = { version = "0.5", default-features = false }
