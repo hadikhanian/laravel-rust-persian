@@ -1,0 +1,23 @@
+[package]
+name = "laravel-rust-persian"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT OR Apache-2.0"
+description = "Jalali calendar, Persian digits and text normalization, and localized money formatting for Laravel for Rust."
+repository = "https://github.com/hadikhanian/laravel-rust-persian"
+documentation = "https://docs.rs/laravel-rust-persian"
+readme = "README.md"
+keywords = ["laravel", "rust", "persian", "jalali", "locale"]
+categories = ["localization", "date-and-time"]
+
+# Standalone workspace so cargo fmt and clippy do not walk up to a parent.
+[workspace]
+
+[dependencies]
+# Calendar conversion, Persian month and weekday names, and formatting.
+# The `timezone` feature is deliberately off: it pulls chrono and chrono-tz,
+# a second time engine beside Jiff.
+jalali-calendar = { version = "0.1", default-features = false }
+# Jiff types through Laravel's re-export; no default features in a library.
+laravel-rust = { version = "0.4", default-features = false }
