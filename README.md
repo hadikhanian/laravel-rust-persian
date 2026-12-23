@@ -1,12 +1,14 @@
 # laravel-rust-persian
 
+**English** · [فارسی](https://github.com/hadikhanian/laravel-rust-persian/blob/main/README.fa.md)
+
 [![CI](https://github.com/hadikhanian/laravel-rust-persian/actions/workflows/ci.yml/badge.svg)](https://github.com/hadikhanian/laravel-rust-persian/actions/workflows/ci.yml)
 [![crates.io](https://img.shields.io/crates/v/laravel-rust-persian.svg)](https://crates.io/crates/laravel-rust-persian)
 [![docs.rs](https://docs.rs/laravel-rust-persian/badge.svg)](https://docs.rs/laravel-rust-persian)
 [![license](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#license)
 [![MSRV](https://img.shields.io/badge/MSRV-1.99-blue.svg)](https://github.com/hadikhanian/laravel-rust-persian/blob/main/Cargo.toml)
 
-[فارسی](README.fa.md) · Jalali (Shamsi, Solar Hijri) calendar support for [Laravel for Rust](https://laravel.com/rust): parse and format Persian dates, do calendar arithmetic, phrase relative time in Persian, convert digits, and format Toman amounts — on the framework's own date types, not beside them.
+Jalali (Shamsi, Solar Hijri) calendar support for [Laravel for Rust](https://laravel.com/rust): parse and format Persian dates, do calendar arithmetic, phrase relative time in Persian, convert digits, and format Toman amounts — on the framework's own date types, not beside them.
 
 Everything a Persian application needs from dates lives here:
 

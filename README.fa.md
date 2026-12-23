@@ -1,6 +1,6 @@
 # laravel-rust-persian
 
-[English](README.md) · **فارسی**
+[English](https://github.com/hadikhanian/laravel-rust-persian/blob/main/README.md) · **فارسی**
 
 [![CI](https://github.com/hadikhanian/laravel-rust-persian/actions/workflows/ci.yml/badge.svg)](https://github.com/hadikhanian/laravel-rust-persian/actions/workflows/ci.yml)
 [![crates.io](https://img.shields.io/crates/v/laravel-rust-persian.svg)](https://crates.io/crates/laravel-rust-persian)
