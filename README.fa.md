@@ -24,6 +24,12 @@
 
 ## نصب
 
+```bash
+cargo add laravel-rust-persian
+```
+
+یا دستی در `Cargo.toml`:
+
 ```toml
 [dependencies]
 laravel-rust-persian = "0.2"

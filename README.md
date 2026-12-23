@@ -24,6 +24,12 @@ Everything a Persian application needs from dates lives here:
 
 ## Install
 
+```bash
+cargo add laravel-rust-persian
+```
+
+or by hand in `Cargo.toml`:
+
 ```toml
 [dependencies]
 laravel-rust-persian = "0.2"
