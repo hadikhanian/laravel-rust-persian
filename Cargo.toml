@@ -1,11 +1,12 @@
 [package]
 name = "laravel-rust-persian"
-version = "0.2.0"
+version = "0.2.1"
 edition = "2024"
 rust-version = "1.99"
 license = "MIT OR Apache-2.0"
 description = "Jalali calendar for Laravel for Rust: parsing, arithmetic, boundaries, relative time, Persian digits and text normalization, localized money, and Persian translations for the framework's messages."
 repository = "https://github.com/hadikhanian/laravel-rust-persian"
+homepage = "https://github.com/hadikhanian/laravel-rust-persian"
 documentation = "https://docs.rs/laravel-rust-persian"
 readme = "README.md"
 keywords = ["laravel", "rust", "persian", "jalali", "locale"]
