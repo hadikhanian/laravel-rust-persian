@@ -1,10 +1,10 @@
 [package]
 name = "laravel-rust-persian"
-version = "0.1.2"
+version = "0.2.0"
 edition = "2024"
 rust-version = "1.99"
 license = "MIT OR Apache-2.0"
-description = "Jalali calendar, Persian digits and text normalization, and localized money formatting for Laravel for Rust."
+description = "Jalali calendar for Laravel for Rust: parsing, arithmetic, boundaries, relative time, Persian digits and text normalization, localized money, and Persian translations for the framework's messages."
 repository = "https://github.com/hadikhanian/laravel-rust-persian"
 documentation = "https://docs.rs/laravel-rust-persian"
 readme = "README.md"
@@ -21,3 +21,9 @@ categories = ["localization", "date-and-time"]
 jalali-calendar = { version = "0.1", default-features = false }
 # Jiff types through Laravel's re-export; no default features in a library.
 laravel-rust = { version = "0.5", default-features = false }
+
+[dev-dependencies]
+# The coverage test compares the package's catalog with the framework's own
+# list of message templates, which the framework's facade does not re-export.
+framework-http = { package = "laravel-rust-http", version = "0.5" }
+serde_json = "1"

@@ -17,7 +17,7 @@ fn the_application_language_chooses_calendar_and_digits() {
 
             laravel::lang::set_locale("fa");
             assert!(locale::is_persian());
-            assert_eq!(date.format_localized("%Y/%m/%d"), "1403/01/01");
+            assert_eq!(date.format_localized("%Y/%m/%d"), "۱۴۰۳/۰۱/۰۱");
             assert_eq!(Money::toman(price.clone()).format(), "۱,۲۳۴,۵۶۷ تومان");
 
             laravel::lang::set_locale("en");

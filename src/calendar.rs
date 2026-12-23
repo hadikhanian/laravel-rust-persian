@@ -33,10 +33,15 @@ pub fn to_civil(date: JalaliDate) -> civil::Date {
     let (Ok(year), Ok(month), Ok(day)) =
         (i16::try_from(year), i8::try_from(month), i8::try_from(day))
     else {
-        panic!("Jalali {year}-{month:02}-{day:02} is outside the civil date range");
+        panic!(
+            "Jalali {year}/{month:02}/{day:02} falls outside the Gregorian range the framework's dates cover"
+        );
     };
-    civil::Date::new(year, month, day)
-        .unwrap_or_else(|_| panic!("{year:04}-{month:02}-{day:02} is not a valid civil date"))
+    civil::Date::new(year, month, day).unwrap_or_else(|_| {
+        panic!(
+            "Jalali {year}/{month:02}/{day:02} falls outside the Gregorian range the framework's dates cover"
+        )
+    })
 }
 
 #[cfg(test)]

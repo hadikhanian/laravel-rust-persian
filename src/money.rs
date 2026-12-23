@@ -1,4 +1,4 @@
-//! Money formatting with the semantics of PHP's `number_format`.
+//! Money formatting: grouped thousands, fixed decimals, half away from zero.
 
 use core::fmt;
 
@@ -6,8 +6,8 @@ use laravel::numeric::Decimal;
 
 use crate::{locale, to_persian_digits};
 
-/// PHP `number_format`: groups thousands, fixes the decimals, and rounds half
-/// away from zero.
+/// Groups thousands, fixes the number of decimals, and rounds half away from
+/// zero.
 ///
 /// ```
 /// use laravel::numeric::Decimal;
@@ -205,7 +205,7 @@ mod tests {
     }
 
     #[test]
-    fn rounds_half_away_from_zero_like_php() {
+    fn rounds_half_away_from_zero() {
         assert_eq!(number_format(&amount("0.5"), 0, '.', ','), "1");
         assert_eq!(number_format(&amount("-0.5"), 0, '.', ','), "-1");
         assert_eq!(number_format(&amount("1.005"), 2, '.', ','), "1.01");
