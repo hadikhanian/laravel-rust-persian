@@ -4,7 +4,7 @@ use core::fmt;
 
 use laravel::numeric::Decimal;
 
-use crate::to_persian_digits;
+use crate::{locale, to_persian_digits};
 
 /// PHP `number_format`: groups thousands, fixes the decimals, and rounds half
 /// away from zero.
@@ -100,7 +100,7 @@ pub struct Money {
     amount: Decimal,
     currency: Currency,
     decimals: u32,
-    persian_digits: bool,
+    persian_digits: Option<bool>,
 }
 
 impl Money {
@@ -121,7 +121,7 @@ impl Money {
             amount,
             currency,
             decimals: 0,
-            persian_digits: false,
+            persian_digits: None,
         }
     }
 
@@ -132,10 +132,17 @@ impl Money {
         self
     }
 
-    /// Render the digits as Persian `۰–۹` instead of ASCII.
+    /// Render the digits as Persian `۰–۹`, whatever the application language.
     #[must_use]
     pub fn persian_digits(mut self) -> Self {
-        self.persian_digits = true;
+        self.persian_digits = Some(true);
+        self
+    }
+
+    /// Render the digits as ASCII `0–9`, whatever the application language.
+    #[must_use]
+    pub fn latin_digits(mut self) -> Self {
+        self.persian_digits = Some(false);
         self
     }
 
@@ -155,7 +162,8 @@ impl Money {
 impl fmt::Display for Money {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         let formatted = number_format(&self.amount, self.decimals, '.', ',');
-        let digits = if self.persian_digits {
+        let persian = self.persian_digits.unwrap_or_else(locale::is_persian);
+        let digits = if persian {
             to_persian_digits(&formatted)
         } else {
             formatted
@@ -219,5 +227,12 @@ mod tests {
     #[test]
     fn rial_label_differs() {
         assert_eq!(Money::rial(amount("500000")).format(), "500,000 ریال");
+    }
+
+    #[test]
+    fn an_explicit_digit_choice_beats_the_default() {
+        let money = Money::toman(amount("1234")).latin_digits();
+        assert_eq!(money.format(), "1,234 تومان");
+        assert_eq!(money.persian_digits().format(), "۱,۲۳۴ تومان");
     }
 }

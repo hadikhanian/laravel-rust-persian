@@ -20,11 +20,12 @@
 //! feature is not enabled on purpose.
 
 use jalali_calendar::JalaliDate;
-use laravel::time::{Timestamp, ZonedDateTime, civil};
+use laravel::time::{Dates, Timestamp, ZonedDateTime, civil};
 
 mod calendar;
 mod digits;
 mod format;
+pub mod locale;
 mod money;
 
 pub use calendar::{from_civil, to_civil};
@@ -57,6 +58,33 @@ pub trait JalaliDates {
     /// Like [`format_jalali`](Self::format_jalali), but returns an error
     /// instead of panicking.
     fn try_format_jalali(&self, format: &str) -> Result<String, FormatError>;
+
+    /// Formats the value the way the application speaks: Jalali fields when
+    /// the application language is Persian
+    /// ([`locale::is_persian`]), Gregorian fields
+    /// otherwise. The directive syntax is the framework's.
+    ///
+    /// ```no_run
+    /// use laravel::time::{Dates, civil};
+    /// use laravel_rust_persian::JalaliDates;
+    ///
+    /// # laravel::testing::__run(async {
+    /// # let app = laravel::Application::configure().replace_env(laravel::config::Env::default()).create();
+    /// # app.scope(async || {
+    /// let date = civil::Date::new(2024, 3, 20).unwrap();
+    /// // "%Y/%m/%d" is 1403/01/01 in a Persian application, 2024/03/20 elsewhere.
+    /// let shown = date.format_localized("%Y/%m/%d");
+    /// # let _ = shown;
+    /// # }).await;
+    /// # });
+    /// ```
+    ///
+    /// # Panics
+    ///
+    /// Panics on an unknown directive, as [`format_jalali`](Self::format_jalali)
+    /// and [`Dates::format`] do.
+    #[must_use]
+    fn format_localized(&self, format: &str) -> String;
 }
 
 impl JalaliDates for civil::Date {
@@ -71,6 +99,15 @@ impl JalaliDates for civil::Date {
 
     fn try_format_jalali(&self, format: &str) -> Result<String, FormatError> {
         format::try_format_date(self.jalali(), format)
+    }
+
+    #[track_caller]
+    fn format_localized(&self, format: &str) -> String {
+        if locale::is_persian() {
+            format::date_or_panic(self.jalali(), format)
+        } else {
+            Dates::format(self, format)
+        }
     }
 }
 
@@ -87,6 +124,15 @@ impl JalaliDates for ZonedDateTime {
     fn try_format_jalali(&self, format: &str) -> Result<String, FormatError> {
         format::try_format_datetime(self.jalali(), self.time(), format)
     }
+
+    #[track_caller]
+    fn format_localized(&self, format: &str) -> String {
+        if locale::is_persian() {
+            format::datetime_or_panic(self.jalali(), self.time(), format)
+        } else {
+            Dates::format(self, format)
+        }
+    }
 }
 
 impl JalaliDates for Timestamp {
@@ -102,6 +148,15 @@ impl JalaliDates for Timestamp {
 
     fn try_format_jalali(&self, format: &str) -> Result<String, FormatError> {
         format::try_format_datetime(self.jalali(), self.utc().time(), format)
+    }
+
+    #[track_caller]
+    fn format_localized(&self, format: &str) -> String {
+        if locale::is_persian() {
+            format::datetime_or_panic(self.jalali(), self.utc().time(), format)
+        } else {
+            Dates::format(self, format)
+        }
     }
 }
 
