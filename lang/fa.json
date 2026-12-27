@@ -120,11 +120,16 @@
     "The :attribute has already been taken.": ":attribute قبلاً استفاده شده است.",
     "The given data was invalid.": "داده‌های ارسال‌شده نامعتبر است.",
     "The password is incorrect.": "رمز عبور نادرست است.",
+    "The provided password is incorrect.": "رمز عبور واردشده نادرست است.",
+    "The provided two-factor authentication code was invalid.": "کد احراز هویت دو مرحله‌ای واردشده نامعتبر است.",
     "The selected :attribute is invalid.": ":attribute انتخاب‌شده نامعتبر است.",
     "These credentials do not match our records.": "این اطلاعات ورود با سوابق ما مطابقت ندارد.",
     "This link expires in :minutes minutes. If you didn't ask to reset your password, you can ignore this email.": "این لینک تا :minutes دقیقه دیگر منقضی می‌شود. اگر درخواست بازنشانی رمز عبور نداده‌اید، این ایمیل را نادیده بگیرید.",
     "This link expires in :minutes minutes. If you didn't create an account, you can ignore this email.": "این لینک تا :minutes دقیقه دیگر منقضی می‌شود. اگر حسابی نساخته‌اید، این ایمیل را نادیده بگیرید.",
     "This password reset token is invalid.": "این توکن بازنشانی رمز عبور نامعتبر است.",
+    "Too many attempts. Please try again in :seconds seconds.": {
+        "other": "تلاش‌ها بیش از حد بود. لطفاً :seconds ثانیه دیگر دوباره تلاش کنید."
+    },
     "Too many login attempts. Please try again in :seconds seconds.": {
         "other": "تلاش‌های ورود بیش از حد بود. لطفاً :seconds ثانیه دیگر دوباره تلاش کنید."
     },
@@ -132,6 +137,7 @@
     "Verify email address": "تایید ایمیل",
     "Verify your email address": "ایمیل خود را تایید کنید",
     "We received a request to reset the password for your :app account. Use the button below to choose a new password.": "درخواستی برای بازنشانی رمز عبور حساب :app شما دریافت شد. برای انتخاب رمز جدید از دکمه زیر استفاده کنید.",
+    "Your login has expired. Please log in again.": "نشست ورود شما منقضی شده است. لطفاً دوباره وارد شوید.",
     "address": "نشانی",
     "amount": "مبلغ",
     "avatar": "تصویر پروفایل",

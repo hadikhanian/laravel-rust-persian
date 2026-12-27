@@ -70,11 +70,32 @@ fn the_framework_messages_read_in_persian() {
             );
             assert_eq!(laravel::lang::get!("email"), "ایمیل");
             assert_eq!(
+                laravel::lang::get!("The provided password is incorrect."),
+                "رمز عبور واردشده نادرست است."
+            );
+            assert_eq!(
+                laravel::lang::get!("Your login has expired. Please log in again."),
+                "نشست ورود شما منقضی شده است. لطفاً دوباره وارد شوید."
+            );
+            assert_eq!(
+                laravel::lang::get!("The provided two-factor authentication code was invalid."),
+                "کد احراز هویت دو مرحله‌ای واردشده نامعتبر است."
+            );
+            assert_eq!(
                 laravel::lang::get!(
                     "Too many login attempts. Please try again in :seconds seconds.",
                     seconds = 30
                 ),
                 "تلاش‌های ورود بیش از حد بود. لطفاً 30 ثانیه دیگر دوباره تلاش کنید."
+            );
+            assert_eq!(
+                laravel::lang::choice!(
+                    30,
+                    "Too many attempts. Please try again in :seconds second.",
+                    "Too many attempts. Please try again in :seconds seconds.",
+                    seconds = 30
+                ),
+                "تلاش‌ها بیش از حد بود. لطفاً 30 ثانیه دیگر دوباره تلاش کنید."
             );
         })
         .await;

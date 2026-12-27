@@ -32,10 +32,10 @@ or by hand in `Cargo.toml`:
 
 ```toml
 [dependencies]
-laravel-rust-persian = "0.2"
+laravel-rust-persian = "0.3"
 ```
 
-Requires Laravel for Rust `0.5` and Rust `1.99` (edition 2024). The dependency on `laravel-rust` has no default features; this crate adds no runtime, no async executor and no timezone database of its own.
+Requires Laravel for Rust and Rust `1.99` (edition 2024). The dependency on `laravel-rust` has no default features; this crate adds no runtime, no async executor and no timezone database of its own.
 
 ## Jalali dates on the framework's types
 

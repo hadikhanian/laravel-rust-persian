@@ -32,10 +32,10 @@ cargo add laravel-rust-persian
 
 ```toml
 [dependencies]
-laravel-rust-persian = "0.2"
+laravel-rust-persian = "0.3"
 ```
 
-به Laravel for Rust نسخه `0.5` و Rust نسخه `1.99` (edition 2024) نیاز دارد. `laravel-rust` بدون feature پیش‌فرض ایمپورت می‌شود؛ این پکیج نه runtime اضافه می‌کند، نه async executor و نه پایگاه داده منطقه زمانی.
+به Laravel for Rust و Rust نسخه `1.99` (edition 2024) نیاز دارد. `laravel-rust` بدون feature پیش‌فرض ایمپورت می‌شود؛ این پکیج نه runtime اضافه می‌کند، نه async executor و نه پایگاه داده منطقه زمانی.
 
 ## تاریخ جلالی روی نوع‌های فریم‌ورک
 
